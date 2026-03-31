@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Estudo: Recuperação Judicial e Falência</title>
+    <title>Estudo Aprofundado: Recuperação Judicial e Falência</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #0F4C81; /* Azul Corporativo / Direito Empresarial */
+            --primary: #0F4C81; 
             --secondary: #1E3A8A;
             --bg: #F4F7F6;
             --text: #2D3748;
             --card-bg: #FFFFFF;
             --accent: #E53E3E;
             --success: #38A169;
+            --highlight: #FEFCBF;
         }
 
         [data-theme="dark"] {
@@ -22,6 +23,7 @@
             --card-bg: #2D3748;
             --primary: #63B3ED;
             --secondary: #90CDF4;
+            --highlight: #744210;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
@@ -34,31 +36,39 @@
             box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000;
         }
 
-        .container { display: flex; max-width: 1200px; margin: 2rem auto; width: 100%; gap: 2rem; padding: 0 1rem; }
+        .container { display: flex; max-width: 1300px; margin: 2rem auto; width: 100%; gap: 2rem; padding: 0 1rem; }
 
-        nav { width: 260px; position: sticky; top: 6rem; height: fit-content; background: var(--card-bg); padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        nav { width: 280px; position: sticky; top: 6rem; height: fit-content; background: var(--card-bg); padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
         nav h3 { margin-bottom: 1rem; color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem; }
         nav ul { list-style: none; }
         nav li a { 
-            display: block; padding: 0.8rem; color: var(--text); text-decoration: none; 
-            border-radius: 6px; transition: 0.2s; font-weight: 500;
+            display: block; padding: 0.6rem 0.8rem; color: var(--text); text-decoration: none; 
+            border-radius: 6px; transition: 0.2s; font-weight: 500; font-size: 0.95rem;
         }
         nav li a:hover { background: rgba(15, 76, 129, 0.1); color: var(--primary); }
 
         main { flex: 1; }
 
-        .card { background: var(--card-bg); padding: 2rem; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-        h2 { color: var(--primary); border-bottom: 3px solid var(--primary); margin-bottom: 1.5rem; padding-bottom: 0.5rem; }
-        h3 { color: var(--secondary); margin: 1.5rem 0 1rem; }
+        .card { background: var(--card-bg); padding: 2.5rem; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        h2 { color: var(--primary); border-bottom: 3px solid var(--primary); margin-bottom: 1.5rem; padding-bottom: 0.5rem; font-size: 1.8rem; }
+        h3 { color: var(--secondary); margin: 2rem 0 1rem; font-size: 1.3rem; }
+        h4 { color: var(--text); margin: 1.5rem 0 0.5rem; font-size: 1.1rem; }
+        
+        p { margin-bottom: 1rem; text-align: justify; }
+        ul, ol { margin-left: 2rem; margin-bottom: 1.5rem; }
+        li { margin-bottom: 0.5rem; text-align: justify; }
+
+        .destaque-box { background-color: var(--highlight); border-left: 4px solid #D69E2E; padding: 1.5rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; color: #2D3748; }
+        [data-theme="dark"] .destaque-box { color: #E2E8F0; border-left-color: #ecc94b; }
         
         table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
-        table th, table td { padding: 12px; border: 1px solid #CBD5E0; text-align: left; }
+        table th, table td { padding: 12px; border: 1px solid #CBD5E0; text-align: left; vertical-align: top; }
         table th { background: var(--primary); color: white; }
-        [data-theme="dark"] table th, [data-theme="dark"] table td { border-color: #4A5568; }
+        tr:nth-child(even) { background-color: rgba(0,0,0,0.02); }
 
         /* Quiz Styles */
-        .quiz-container { background: var(--card-bg); padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .quiz-container { background: var(--card-bg); padding: 2.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 2px solid #E2E8F0; padding-bottom: 1rem; }
         .progress-bar { width: 100%; height: 10px; background: #E2E8F0; border-radius: 5px; margin-bottom: 2rem; overflow: hidden; }
         #progress { width: 0%; height: 100%; background: var(--primary); transition: width 0.4s ease; }
         
@@ -83,7 +93,7 @@
         [data-theme="dark"] .feedback-box { background: #2A4365; color: #EBF8FF; }
 
         .btn-next {
-            margin-top: 1.5rem; padding: 10px 20px; background: var(--primary); color: white;
+            margin-top: 1.5rem; padding: 12px 24px; background: var(--primary); color: white;
             border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1rem;
             display: none; transition: 0.3s;
         }
@@ -98,60 +108,227 @@
             .container { flex-direction: column; }
             nav { width: 100%; position: relative; top: 0; }
         }
+        @media print {
+            body { background-color: white; padding: 0; color: black; }
+            .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+            nav, header, #quiz { display: none; }
+            h2, h3, h4 { page-break-after: avoid; }
+            .card { box-shadow: none; border: 1px solid #ccc; margin-bottom: 2rem; page-break-inside: avoid;}
+            table, .destaque-box { page-break-inside: avoid; }
+        }
     </style>
 </head>
 <body>
 
 <header>
     <div>
-        <h1 style="font-size: 1.5rem;">Direito Empresarial: Falência e RJ</h1>
-        <p style="font-size: 0.9rem; font-weight: 400;">Revisão NP1 - Lei 11.101/05</p>
+        <h1 style="font-size: 1.6rem;">Direito Empresarial: Falência e RJ</h1>
+        <p style="font-size: 1rem; font-weight: 400;">Resumo Aprofundado NP1 - Lei 11.101/05</p>
     </div>
     <button id="theme-toggle">🌙 Modo Escuro</button>
 </header>
 
 <div class="container">
     <nav>
-        <h3>Índice</h3>
+        <h3>Índice Teórico</h3>
         <ul>
-            <li><a href="#teoria-prazos">Prazos Importantes</a></li>
-            <li><a href="#teoria-creditos">Ordem de Créditos</a></li>
-            <li><a href="#teoria-sumulas">Súmulas STJ</a></li>
+            <li><a href="#falencia-pressupostos">1. Falência e Pressupostos</a></li>
+            <li><a href="#processo-falimentar">2. Processo e Efeitos da Quebra</a></li>
+            <li><a href="#ineficacia">3. Ineficácia e Ação Revocatória</a></li>
+            <li><a href="#arrecadacao">4. Arrecadação e Restituição</a></li>
+            <li><a href="#ordem-pagamento">5. Ordem de Pagamento (Concurso)</a></li>
+            <li><a href="#recuperacao-judicial">6. Recuperação Judicial (Regras)</a></li>
+            <li><a href="#prazos">7. Tabela de Prazos</a></li>
+            <li><a href="#sumulas-enunciados">8. Súmulas e Enunciados CJF</a></li>
             <li><a href="#quiz">🎯 Quiz (30 Questões)</a></li>
         </ul>
     </nav>
 
     <main>
-        <section id="teoria-prazos" class="card">
-            <h2>Prazos e Regras Essenciais</h2>
+        <section id="falencia-pressupostos" class="card">
+            <h2>1. Falência: Conceito e Pressupostos</h2>
+            <p>A falência é um processo de execução coletiva (concursal) no qual todo o patrimônio do empresário declarado falido é arrecadado para o pagamento da universalidade de seus credores. Visa afastar o devedor, preservar a utilização produtiva dos bens e fomentar a realocação de recursos (Art. 75).</p>
+            
+            <h3>1.1 Sujeição (Quem pode falir?)</h3>
+            <p>Apenas o <strong>empresário individual</strong> e a <strong>sociedade empresária</strong>. Associações, fundações, sociedades simples e cooperativas submetem-se à insolvência civil.</p>
             <ul>
-                <li><strong>Stay Period:</strong> 180 dias de suspensão das execuções após o deferimento da RJ (prorrogável 1x excepcionalmente).</li>
-                <li><strong>Plano de RJ:</strong> O devedor tem 60 dias para apresentar após a publicação da decisão de processamento.</li>
-                <li><strong>Objeção ao Plano:</strong> Credores têm 30 dias para apresentar objeção.</li>
-                <li><strong>Ação Revocatória:</strong> Prazo de 3 anos da decretação da falência (ineficácia subjetiva - art. 130).</li>
-                <li><strong>Habilitação de Crédito (Fase Adm):</strong> 15 dias após a publicação do edital.</li>
-                <li><strong>Impugnação (Fase Judicial):</strong> 10 dias após a publicação do Quadro Geral pelo Adm Judicial.</li>
+                <li><strong>Totalmente Excluídas (Art. 2º, I):</strong> Empresa Pública e Sociedade de Economia Mista.</li>
+                <li><strong>Parcialmente Excluídas (Art. 2º, II):</strong> Instituições financeiras, cooperativas de crédito, consórcios, planos de saúde e seguradoras. Passam por liquidação extrajudicial (podendo falir residualmente, mas NUNCA pedir RJ).</li>
+            </ul>
+
+            <h3>1.2 Juízo Competente (Art. 3º)</h3>
+            <p>É competente para homologar RJ, deferir RJ ou decretar falência o juízo do <strong>local do principal estabelecimento</strong> do devedor (maior volume de negócios) ou da filial de empresa com sede fora do Brasil. Trata-se de competência absoluta. O Juízo Falimentar é um <strong>Juízo Universal</strong> (Vis Attractiva).</p>
+            <div class="destaque-box">
+                <strong>Exceções ao Juízo Universal (Ações que NÃO são atraídas):</strong>
+                <br>1. Ações Trabalhistas (até a condenação);
+                <br>2. Execuções Fiscais;
+                <br>3. Ações que demandem quantia ilíquida;
+                <br>4. Ações em que a União/Autarquias Federais sejam partes;
+                <br>5. Ações em que o falido for autor ou litisconsorte ativo.
+            </div>
+
+            <h3>1.3 Insolvência Presumida (Art. 94) - O Motivo da Quebra</h3>
+            <p>O estado de insolvência que autoriza um credor a pedir a falência é jurídico, fundamentado em 3 hipóteses estritas:</p>
+            <ol>
+                <li><strong>Impontualidade Injustificada (Inciso I):</strong> Não paga, no vencimento, obrigação líquida em título executivo protestado cuja soma <strong>ultrapasse 40 salários mínimos</strong>. <em>Atenção: Admite-se litisconsórcio de credores para atingir os 40 SM. O protesto deve ser especial e identificar quem o recebeu (Súmula 361 STJ).</em></li>
+                <li><strong>Execução Frustrada (Inciso II):</strong> Executado por <strong>qualquer quantia</strong> (não há limite mínimo), não paga, não deposita e não nomeia bens à penhora no prazo legal.</li>
+                <li><strong>Atos de Falência (Inciso III):</strong> Prática de atos ruinosos (exceto se previsto em plano de RJ). Ex: Liquidação precipitada de ativos, negócio simulado, transferência de estabelecimento sem anuência dos credores e sem reserva de bens, ausentar-se sem deixar representante.</li>
+            </ol>
+        </section>
+
+        <section id="processo-falimentar" class="card">
+            <h2>2. O Processo Falimentar e seus Efeitos</h2>
+            
+            <h3>2.1 Defesa do Devedor</h3>
+            <p>Citado, o devedor tem <strong>10 dias</strong> para: apresentar contestação, requerer a Recuperação Judicial ou realizar o <strong>Depósito Elisivo</strong>. O depósito elisivo (valor total + correção + juros + honorários) impede a decretação da quebra.</p>
+
+            <h3>2.2 Sentença Declaratória de Falência</h3>
+            <p>Possui natureza <strong>híbrida (declaratória e constitutiva)</strong>. Da decisão que decreta a falência cabe <strong>Agravo de Instrumento</strong>; da que denega (julga improcedente), cabe <strong>Apelação</strong>.</p>
+            
+            <h4>Requisitos e Efeitos da Sentença (Art. 99):</h4>
+            <ul>
+                <li><strong>Termo Legal (Período Suspeito):</strong> O juiz fixa o termo legal, que não pode retrotrair por mais de <strong>90 dias</strong> contados do pedido de falência, RJ ou do 1º protesto.</li>
+                <li><strong>Para o Devedor:</strong> Inabilitação para o exercício empresarial, perda da administração/disponibilidade dos bens, dissolução da sociedade, extinção de concessões públicas.</li>
+                <li><strong>Para os Credores:</strong> Vencimento antecipado de todas as dívidas, suspensão da prescrição (conta-se do decreto), suspensão da fluência de juros (só pagos se o ativo bastar), formação da Massa Falida (representada pelo Administrador Judicial).</li>
+                <li><strong>Contratos:</strong> Contratos bilaterais não se resolvem automaticamente; o AJ decide se os cumpre caso reduzam o passivo.</li>
             </ul>
         </section>
 
-        <section id="teoria-creditos" class="card">
-            <h2>Ordem de Pagamento (Falência)</h2>
-            <p><strong>1º: Extraconcursais (Art. 84)</strong> - Despesas da massa, remuneração do AJ, trabalhistas de serviços <em>após</em> a quebra, tributos gerados <em>após</em> a quebra.</p>
-            <p><strong>2º: Concursais (Art. 83)</strong></p>
-            <ol>
-                <li>Trabalhistas (até 150 SM) e Acidentes de Trabalho (sem limite).</li>
-                <li>Garantia Real (até o valor do bem).</li>
-                <li>Tributários (exceto multas).</li>
-                <li>Quirografários (saldo trabalhista excedente, saldo de garantia real excedente, privilégios gerais/especiais).</li>
-                <li>Multas (tributárias, penais, contratuais).</li>
-                <li>Subordinados.</li>
-                <li>Juros vencidos após a decretação.</li>
-            </ol>
+        <section id="ineficacia" class="card">
+            <h2>3. Ineficácia e Revogação de Atos</h2>
+            
+            <table>
+                <tr>
+                    <th>Ineficácia Objetiva (Art. 129)</th>
+                    <th>Ineficácia Subjetiva (Art. 130)</th>
+                </tr>
+                <tr>
+                    <td>Não se exige prova de intenção de fraudar. Basta que o ato tenha ocorrido no Termo Legal.</td>
+                    <td>Exige prova de intenção de prejudicar credores (conluio) e real prejuízo à massa.</td>
+                </tr>
+                <tr>
+                    <td>O juiz pode declarar <strong>de ofício</strong>, alegada em defesa ou por ação própria.</td>
+                    <td>Não pode ser reconhecida de ofício. Exige <strong>Ação Revocatória</strong>.</td>
+                </tr>
+                <tr>
+                    <td>Ex: Pagamento de dívida não vencida no termo legal; registro de garantia real após o pedido de falência.</td>
+                    <td>Ex: Simulação de separação judicial do empresário para transferir bens valiosos.</td>
+                </tr>
+            </table>
+            <p><strong>Ação Revocatória:</strong> Prazo de <strong>3 anos</strong> contados da decretação da falência. Legitimados: Qualquer credor, Administrador Judicial e Ministério Público.</p>
+        </section>
+
+        <section id="arrecadacao" class="card">
+            <h2>4. Arrecadação e Pedido de Restituição</h2>
+            <p>O Administrador Judicial arrecadará os bens. Bens impenhoráveis (Bem de família) são excluídos da arrecadação. Se um bem arrecadado não for do falido, o titular entra com <strong>Pedido de Restituição</strong>.</p>
+            <ul>
+                <li><strong>Súmula 495 STF:</strong> Cabe restituição em dinheiro da coisa vendida a crédito entregue nos <strong>15 dias</strong> anteriores ao pedido de falência ou RJ, caso o devedor não prove que a alienou a terceiro.</li>
+                <li><strong>Restituição em Dinheiro:</strong> Possível quando a coisa não mais existir ou for dinheiro descontado de terceiros (ex: INSS do empregado).</li>
+                <li>A alienação de ativos (venda) na falência garante que o bem seja transferido <strong>livre de qualquer ônus</strong> (trabalhista, tributário, etc) para o adquirente.</li>
+            </ul>
+        </section>
+
+        <section id="ordem-pagamento" class="card">
+            <h2>5. Ordem de Pagamento dos Credores</h2>
+            <p>A regra de ouro da prova: Paga-se primeiro os créditos <strong>Extraconcursais (Art. 84)</strong>, e só depois os <strong>Concursais (Art. 83)</strong>.</p>
+
+            <div class="destaque-box">
+                <h4>A) Créditos Extraconcursais (Art. 84) - Dívidas da Massa</h4>
+                <ol>
+                    <li>Despesas indispensáveis à administração da falência.</li>
+                    <li>Créditos Trabalhistas (e Acidente de Trabalho) relativos a serviços prestados <strong>APÓS</strong> a decretação da falência.</li>
+                    <li>Valores entregues ao devedor pelo financiador na RJ.</li>
+                    <li>Restituições em dinheiro.</li>
+                    <li>Remuneração do Administrador Judicial e auxiliares.</li>
+                    <li>Obrigações resultantes de atos jurídicos válidos durante a RJ.</li>
+                    <li>Tributos relativos a fatos geradores ocorridos <strong>APÓS</strong> a decretação da falência.</li>
+                </ol>
+            </div>
+
+            <div class="destaque-box" style="background-color: #EBF8FF; border-left-color: #3182CE;">
+                <h4>B) Créditos Concursais (Art. 83) - O Concurso Histórico</h4>
+                <ol>
+                    <li><strong>Trabalhistas:</strong> Limitados a <strong>150 salários mínimos</strong> por credor. <strong>Acidentes de trabalho NÃO TÊM LIMITE.</strong></li>
+                    <li><strong>Garantia Real:</strong> Até o limite do valor do bem gravado (hipoteca, penhor).</li>
+                    <li><strong>Tributários:</strong> Independentemente da natureza, EXCETO multas tributárias e os extraconcursais.</li>
+                    <li><strong>Quirografários:</strong> Saldo trabalhista que exceder os 150 SM; Saldo de garantia real não coberto; Fornecedores gerais. <em>(Atenção: A nova lei jogou os antigos créditos com privilégio geral/especial nesta classe).</em></li>
+                    <li><strong>Multas:</strong> Contratuais, penais, administrativas e multas tributárias.</li>
+                    <li><strong>Subordinados:</strong> Previstos em contrato e créditos de sócios/administradores sem vínculo empregatício.</li>
+                    <li><strong>Juros:</strong> Vencidos após a decretação.</li>
+                </ol>
+                <p><em>Mnemônico do Professor: "Passar em concurso dá TRABALHO, mas GARANTE o TRIBUTO, QUIMULTA o SUBORDINADO com JUROS."</em></p>
+            </div>
+        </section>
+
+        <section id="recuperacao-judicial" class="card">
+            <h2>6. Recuperação Judicial (RJ) e Extrajudicial</h2>
+            <p>Substituiu a antiga concordata. Visa viabilizar a superação da crise econômico-financeira, permitindo a manutenção da fonte produtora, empregos e pagamento de credores (Art. 47).</p>
+
+            <h3>6.1 Requisitos para o Pedido (Art. 48)</h3>
+            <ul>
+                <li>Exercer regularmente as atividades há mais de <strong>2 anos</strong>.</li>
+                <li>Não ser falido (ou ter as obrigações extintas).</li>
+                <li>Não ter obtido RJ (comum ou plano especial) há menos de <strong>5 anos</strong>.</li>
+                <li>Não ter sido condenado (nem o administrador) por crime falimentar.</li>
+            </ul>
+
+            <h3>6.2 Créditos Sujeitos e Excluídos (Art. 49)</h3>
+            <p>Sujeitam-se à RJ todos os créditos <strong>existentes na data do pedido</strong>, vencidos ou vincendos.</p>
+            <ul>
+                <li><strong>Excluídos:</strong> Posteriores ao pedido; Adiantamento de Contrato de Câmbio (ACC); Propriedade Fiduciária; Arrendamento Mercantil (Leasing); Compra e venda com reserva de domínio/imóvel irretratável.</li>
+                <li>A novação (aprovação do plano) atinge o devedor, mas <strong>NÃO atinge o coobrigado/avalista</strong>. O credor pode cobrar do avalista normalmente (Súmula 581 STJ).</li>
+            </ul>
+
+            <h3>6.3 Processamento e Assembleia (AGC)</h3>
+            <ul>
+                <li><strong>Despacho de Processamento:</strong> O juiz nomeia o AJ e ordena o <strong>Stay Period (180 dias improrrogáveis em regra, mas admitida prorrogação excepcional de +180)</strong> que suspende ações e execuções, EXCETO fiscais.</li>
+                <li><strong>Plano de RJ:</strong> O devedor tem <strong>60 dias</strong> para apresentar, sob pena de convolação em falência.</li>
+                <li><strong>Limites do Plano:</strong> Não pode prever prazo > 1 ano para pagamento de créditos trabalhistas/acidente de trabalho.</li>
+                <li><strong>Objeção:</strong> Os credores têm <strong>30 dias</strong> para apresentar objeção. Se houver, convoca-se a Assembleia Geral de Credores (AGC).</li>
+                <li><strong>Classes da AGC:</strong> I - Trabalhistas; II - Garantia Real; III - Quirografários/Subordinados; IV - ME e EPP. A aprovação exige aprovação de todas as classes (com possibilidade do <em>Cram Down</em> pelo juiz sob requisitos rígidos).</li>
+            </ul>
+
+            <h3>6.4 Recuperação Especial (ME e EPP)</h3>
+            <p>Só abrange créditos <strong>quirografários</strong>. Parcelamento em até 36 meses (Selic). Pagamento da 1ª parcela em até 180 dias do pedido. Se houver objeção de mais da metade, o juiz decreta a falência (não há AGC).</p>
+        </section>
+
+        <section id="prazos" class="card">
+            <h2>7. Tabela de Prazos Importantes</h2>
+            <table>
+                <tr><th>Ato / Evento</th><th>Prazo</th></tr>
+                <tr><td>Stay Period (Suspensão das Execuções na RJ)</td><td>180 dias</td></tr>
+                <tr><td>Habilitação de Credores (fase administrativa p/ o AJ)</td><td>15 dias</td></tr>
+                <tr><td>Fazenda Pública apresentar créditos</td><td>30 dias</td></tr>
+                <tr><td>Impugnação contra a relação de credores</td><td>10 dias</td></tr>
+                <tr><td>Administrador Judicial apresentar Quadro Geral</td><td>45 dias</td></tr>
+                <tr><td>Apresentação do Plano de Recuperação Judicial</td><td>60 dias</td></tr>
+                <tr><td>Objeção ao Plano pelos Credores</td><td>30 dias</td></tr>
+                <tr><td>Administrador Judicial alienar bens na falência</td><td>180 dias</td></tr>
+            </table>
+        </section>
+
+        <section id="sumulas-enunciados" class="card">
+            <h2>8. Súmulas e Enunciados Cruciais</h2>
+            
+            <div class="destaque-box">
+                <h4>Súmulas do STJ</h4>
+                <p><strong>SÚMULA 581:</strong> A recuperação judicial do devedor principal <strong>não impede o prosseguimento das ações e execuções ajuizadas contra terceiros devedores solidários ou coobrigados em geral</strong> (avalistas/fiadores).</p>
+                <p><strong>SÚMULA 480:</strong> O juízo da recuperação judicial não é competente para decidir sobre constrição de bens não abrangidos pelo plano de recuperação.</p>
+                <p><strong>SÚMULA 248:</strong> Comprovada a prestação de serviços, a <strong>duplicata não aceita, mas protestada</strong>, é título hábil para instruir pedido de falência.</p>
+                <p><strong>SÚMULA 361:</strong> A notificação do protesto para pedido de falência exige a identificação da pessoa que a recebeu.</p>
+            </div>
+
+            <div class="destaque-box" style="background-color: #F0FFF4; border-left-color: #48BB78;">
+                <h4>Enunciados das Jornadas (CJF)</h4>
+                <p><strong>ENUNCIADO 97:</strong> O produtor rural não precisa estar inscrito na Junta Comercial há mais de 2 anos para pedir RJ, bastando comprovar a atividade rural por esse período e a inscrição anterior ao pedido.</p>
+                <p><strong>ENUNCIADO 55:</strong> O parcelamento do crédito tributário é direito, não cabendo à Fazenda Pública negar. Dispensa-se a Certidão Negativa de Débitos (CND) para homologação, enquanto não editada lei específica.</p>
+                <p><strong>ENUNCIADO 47/104:</strong> Nas alienações de ativos da massa falida, <strong>não há sucessão</strong> do adquirente nas dívidas (trabalhistas, tributárias ou penalidades da Lei Anticorrupção).</p>
+            </div>
         </section>
 
         <section id="quiz" class="quiz-container">
             <div class="quiz-header">
-                <h2>🎯 Simulado NP1 (30 Questões)</h2>
+                <h2>🎯 Simulado NP1 (30 Questões Focadas)</h2>
                 <span id="q-counter" style="font-weight: bold; color: var(--primary);"></span>
             </div>
             <div class="progress-bar"><div id="progress"></div></div>
@@ -167,7 +344,7 @@
 </div>
 
 <footer>
-    <p>Material de Estudo de Direito Empresarial - Single Page HTML App</p>
+    <p>Material de Estudo Avançado - Direito Empresarial (Falência e RJ) - Single Page HTML App</p>
 </footer>
 
 <script>
@@ -227,7 +404,7 @@
             comment: "Errado. Art. 3º: É competente... o juízo do local do principal estabelecimento do devedor ou da filial de empresa que tenha sede fora do Brasil. Não é onde o credor escolher." 
         },
         { 
-            q: "Ordem de créditos concursais a pagar: I - tributários anteriores à falência; II - acidente de trabalho; III - garantia real; IV - multas tributárias. A ordem correta de maior para menor preferência é:", 
+            q: "Ordem de créditos concursais a pagar: I - tributários anteriores à falência; II - acidente de trabalho no valor de 200 SM; III - garantia real; IV - multas tributárias. A ordem correta de maior para menor preferência é:", 
             options: [
                 "I – IV – II – III",
                 "I – III – II – IV",
@@ -235,7 +412,7 @@
                 "III – II – I – IV"
             ], 
             correct: 2, 
-            comment: "Ordem (art. 83): 1º Trabalhista/Acidente (II); 2º Garantia Real (III); 3º Tributários (I); 4º Quirografários; 5º Multas (IV). Gabarito C." 
+            comment: "Ordem (art. 83): 1º Trabalhista/Acidente (II - note que acidente NÃO tem limite de 150SM); 2º Garantia Real (III); 3º Tributários (I); 4º Quirografários; 5º Multas (IV). Gabarito C." 
         },
         { 
             q: "Assinale a alternativa que corresponda corretamente à atribuição do administrador judicial na falência:", 
@@ -367,7 +544,7 @@
                 "II e III."
             ], 
             correct: 2, 
-            comment: "A IV está correta pois para o pedido baseado no Art. 94, I (impontualidade injustificada), a soma dos títulos DEVE ser superior a 40 salários mínimos." 
+            comment: "A IV está correta pois para o pedido baseado no Art. 94, I (impontualidade injustificada), a soma dos títulos DEVE ser superior a 40 salários mínimos na data do pedido." 
         },
         { 
             q: "Analise: I - Falência afasta o devedor para otimizar bens. II - Empresas públicas se submetem à lei. III - A lei retirou o instituto da autofalência. IV - Créditos quirografários NÃO precedem créditos com garantia real.", 
@@ -378,7 +555,7 @@
                 "Todas estão corretas."
             ], 
             correct: 0, 
-            comment: "I está Certo (art. 75). IV está Certo (Garantia real é art. 83, II; Quirografário é IV). II está Errada (Empresa Pública não se submete). III está Errada (Autofalência existe no art. 105)." 
+            comment: "I está Certo (art. 75). IV está Certo (Garantia real é 2º lugar; Quirografário é 4º lugar). II está Errada (Empresa Pública não se submete). III está Errada (Autofalência existe no art. 105)." 
         },
         { 
             q: "'Execução coletiva forçando a vender patrimônio para partilhar proporcionalmente'. Trata-se de:", 
@@ -391,7 +568,6 @@
             correct: 0, 
             comment: "Conceito clássico de Falência. Nas demais opções (RJ), não há liquidação forçada (venda do patrimônio) para pagamento de credores." 
         },
-        // Início das 10 inéditas com base no material do professor para fechar as 30
         { 
             q: "Segundo a Súmula 581 do STJ, a concessão da Recuperação Judicial do devedor principal:", 
             options: [
@@ -456,7 +632,7 @@
                 "Adiantamento de Contrato de Câmbio (ACC)."
             ], 
             correct: 2, 
-            comment: "Os créditos quirografários SUJEITAM-SE à RJ. Já os Tributários (Art. 187 CTN), Leasing, Propriedade Fiduciária e ACC estão excluídos da RJ." 
+            comment: "Os créditos quirografários SUJEITAM-SE à RJ. Já os Tributários, Leasing, Propriedade Fiduciária e ACC estão excluídos da RJ." 
         },
         { 
             q: "O Comitê de Credores, órgão que fiscaliza as atividades do Administrador Judicial e do devedor, é um órgão:", 
@@ -516,12 +692,12 @@
         
         quizBox.innerHTML = `
             <div class="question active">
-                <p style="font-size: 1.15rem; margin-bottom: 1.5rem;">${q.q}</p>
+                <p style="font-size: 1.15rem; margin-bottom: 1.5rem; color: var(--primary); font-weight: 600;">${q.q}</p>
                 <div class="options">
                     ${q.options.map((opt, i) => `<div class="option" onclick="check(${i}, this)">${String.fromCharCode(65 + i)}) ${opt}</div>`).join('')}
                 </div>
                 <div id="feedback" class="feedback-box">
-                    <strong>Comentário do Professor:</strong><br><br>
+                    <strong>Comentário / Base Legal:</strong><br><br>
                     <span>${q.comment}</span>
                 </div>
                 <button id="next-btn" class="btn-next" onclick="nextQuestion()">Avançar para Próxima</button>
@@ -543,7 +719,7 @@
             options[questions[currentQ].correct].classList.add('correct');
         }
         
-        // Mostrar feedback do professor e botão de avançar
+        // Show feedback and next button
         document.getElementById('feedback').style.display = 'block';
         document.getElementById('next-btn').style.display = 'inline-block';
     };
